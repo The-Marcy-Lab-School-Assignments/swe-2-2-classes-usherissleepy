@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -17,8 +18,7 @@ How would you explain to a budding developer what the drawbacks of using factory
 
 ## Response 1
 
-
----
+Factory functions can be inefficient because every time an object is created, all of its methods are recreated, which can waste memory. They also don’t handle inheritance cleanly, making code reuse harder as projects grow. Classes solve these problems by sharing methods through the prototype and providing a clear way to extend behavior. This makes classes easier to organize, read, and scale in larger applications.
 
 ## Prompt 2
 
@@ -26,8 +26,7 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 2
 
-
----
+When deciding to make a property or method private, you should consider whether it needs to be accessed or modified directly from outside the class. If changing it freely could break logic, cause bugs, or put the object in an invalid state, it should be private. Private methods and properties help enforce rules by forcing users to interact with data through controlled methods. For example, a `BankAccount` class should keep the `balance` private so it can only be changed through the `deposit` and `withdraw` methods.
 
 ## Prompt 3
 
@@ -35,7 +34,7 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 3
 
----
+You should make a property or method static when it belongs to the class itself, not to any individual instance. Static methods are shared across all instances and can be accessed without creating an object. This is useful for data or behavior that applies globally, like counting how many objects of a class have been created. For example, a `BankAccount` class could have a static `totalAccounts` property to track the total number of accounts.
 
 ## Prompt 4
 
@@ -56,3 +55,5 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+The error is that `listSecrets()` returns the `#secrets` array itself, making it possible for other code to alter it and get around encapsulation. Since private information is supposed to be shielded from direct access, this is an issue. In order to correct it, `listSecrets()` should return `[...this.#secrets]`, which is a duplicate of the array. This permits read access while maintaining the confidentiality of the data.
